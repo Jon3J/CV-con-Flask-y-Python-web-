@@ -1,0 +1,76 @@
+{%extends 'base.html'%}
+
+{%block title%}Home Page{%endblock%}
+
+{%block content%}
+
+<div class="d-flex justify-content-center mt-3">
+    <img src="{{ url_for('static', filename='img/foto.jpg') }}" 
+        alt="Foto de perfil"
+        class="rounded-circle img-fluid"
+        style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #333;">
+</div>
+
+<div id="informacion" class="container text-center mt-3">
+    <h1>{{user_data['name']}} {{user_data['lastname']}}</h1>
+    <p>Bienvenidos a mi página web personal.</p>
+</div>
+
+<!-- Enlaces sociales -->
+<div class="d-flex justify-content-center mt-2">
+    <a href="{{ user_data['links']['github'] }}" target="_blank" class="mx-2 text-dark">
+        <i class="bi bi-github" style="font-size: 1.8rem;"></i>
+    </a>
+    <a href="{{ user_data['links']['linkedin'] }}" target="_blank" class="mx-2 text-primary">
+        <i class="bi bi-linkedin" style="font-size: 1.8rem;"></i>
+    </a>
+</div>
+
+<!-- Botón de descargar CV -->
+<div id="descargar-cv" class="d-flex justify-content-center mt-3">
+    <a href="{{ url_for('static', filename='docs/Currículum.pdf') }}" 
+       class="btn btn-dark mt-3" 
+       download>
+       Descargar CV
+    </a>
+</div>
+
+<div id="educacion" class="container">
+    <h2>Educación</h2>
+    {% for edu in user_data['educacion'] %}
+        <li class="list-group-item">{{ edu }}</li>
+    {% endfor %}
+</div>
+
+<div id="experiencia" class="container mt-3">
+    <h2>Experiencia</h2>
+    {% for exp in user_data['experiencia'] %}
+        <li class="list-group-item">{{ exp }}</li>
+    {% endfor %}
+</div>
+
+<div id="conocimientos" class="container mt-3">
+    <h2>Conocimientos</h2>
+    <div class="row">
+        {% for edu in user_data['conocimientos'] %}
+            {% for category, skills in edu.items() %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <strong>{{ category }}</strong>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                {% for skill in skills %}
+                                    <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+{%endblock%}
